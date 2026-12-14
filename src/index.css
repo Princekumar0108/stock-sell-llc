@@ -1,0 +1,268 @@
+@import "tailwindcss";
+
+@custom-variant admin-dark (&:where(.admin-dark, .admin-dark *));
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', 'DM Sans', system-ui, -apple-system, sans-serif;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.admin-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.admin-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+.admin-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.6);
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+/* ============================================================================
+   Admin Workspace Corporate Theme, Typography & Glassmorphism System
+   ============================================================================ */
+.admin-workspace {
+  font-family: 'DM Sans', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: #EDF2F9;
+  background-image:
+    radial-gradient(at 10% 0%, rgba(29, 78, 216, 0.085) 0px, transparent 50%),
+    radial-gradient(at 90% 8%, rgba(234, 88, 12, 0.065) 0px, transparent 44%),
+    radial-gradient(at 55% 100%, rgba(14, 165, 233, 0.055) 0px, transparent 50%),
+    radial-gradient(rgba(10, 34, 78, 0.045) 1px, transparent 1px);
+  background-size: auto, auto, auto, 24px 24px;
+}
+
+.admin-workspace.admin-dark {
+  background-color: #030816;
+  background-image:
+    radial-gradient(at 14% 0%, rgba(37, 99, 235, 0.24) 0px, transparent 52%),
+    radial-gradient(at 90% 10%, rgba(234, 88, 12, 0.14) 0px, transparent 44%),
+    radial-gradient(at 50% 95%, rgba(14, 116, 144, 0.14) 0px, transparent 50%),
+    radial-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: auto, auto, auto, 24px 24px;
+}
+
+.admin-workspace h1,
+.admin-workspace h2,
+.admin-workspace h3,
+.admin-workspace .admin-display {
+  font-family: 'Plus Jakarta Sans', 'DM Sans', system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+/* Executive Light Glassmorphism inside Module Canvases */
+.admin-module-canvas .bg-white {
+  background-color: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 2px 4px rgba(10, 34, 78, 0.03),
+    0 14px 32px -18px rgba(10, 34, 78, 0.16);
+}
+
+.admin-module-canvas .rounded-xl,
+.admin-module-canvas .rounded-2xl {
+  transition: border-color 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.admin-module-canvas thead {
+  background-color: rgba(241, 245, 249, 0.72);
+}
+
+.admin-module-canvas thead th {
+  font-family: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.admin-module-canvas tbody tr {
+  transition: background-color 140ms ease;
+}
+
+.admin-module-canvas tbody tr:hover {
+  background-color: rgba(239, 246, 255, 0.65);
+}
+
+.admin-module-canvas .bg-slate-50 {
+  background-color: rgba(241, 245, 249, 0.78);
+}
+
+.admin-module-canvas .border-slate-200 {
+  border-color: rgba(203, 213, 225, 0.75);
+}
+
+.admin-module-canvas input:not([type='checkbox']):not([type='radio']):not([type='range']),
+.admin-module-canvas select,
+.admin-module-canvas textarea {
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.admin-module-canvas input:not([type='checkbox']):not([type='radio']):not([type='range']):focus,
+.admin-module-canvas select:focus,
+.admin-module-canvas textarea:focus {
+  outline: none;
+  border-color: #EA580C !important;
+  box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15);
+}
+
+/* Midnight Navy Slate Glassmorphism */
+.admin-dark .admin-module-canvas .bg-white {
+  background-color: rgba(11, 22, 50, 0.76) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 14px 34px -16px rgba(0, 0, 0, 0.72);
+}
+
+.admin-dark .admin-module-canvas thead {
+  background-color: rgba(16, 32, 70, 0.72);
+}
+
+.admin-dark .admin-module-canvas tbody tr:hover {
+  background-color: rgba(30, 58, 138, 0.24) !important;
+}
+
+.admin-dark .admin-module-canvas .bg-slate-50 {
+  background-color: rgba(18, 34, 70, 0.72) !important;
+}
+
+.admin-dark .admin-module-canvas .bg-slate-100 {
+  background-color: rgba(28, 42, 74, 0.82) !important;
+}
+
+.admin-dark .admin-module-canvas .bg-emerald-50 {
+  background-color: rgba(16, 185, 129, 0.14) !important;
+}
+
+.admin-dark .admin-module-canvas .bg-blue-50 {
+  background-color: rgba(59, 130, 246, 0.15) !important;
+}
+
+.admin-dark .admin-module-canvas .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.14) !important;
+}
+
+.admin-dark .admin-module-canvas .bg-orange-50 {
+  background-color: rgba(234, 88, 12, 0.15) !important;
+}
+
+.admin-dark .admin-module-canvas .border-slate-100 {
+  border-color: rgba(148, 163, 184, 0.12) !important;
+}
+
+.admin-dark .admin-module-canvas .border-slate-200 {
+  border-color: rgba(148, 163, 184, 0.2) !important;
+}
+
+.admin-dark .admin-module-canvas .border-slate-300 {
+  border-color: rgba(148, 163, 184, 0.28) !important;
+}
+
+.admin-dark .admin-module-canvas .border-emerald-200 {
+  border-color: rgba(52, 211, 153, 0.34) !important;
+}
+
+.admin-dark .admin-module-canvas .border-blue-200 {
+  border-color: rgba(96, 165, 250, 0.34) !important;
+}
+
+.admin-dark .admin-module-canvas .border-\[\#0A224E\] {
+  border-color: #3B82F6 !important;
+}
+
+.admin-dark .admin-module-canvas .divide-slate-100 > :not(:last-child) {
+  border-color: rgba(148, 163, 184, 0.12) !important;
+}
+
+.admin-dark .admin-module-canvas .text-\[\#0A224E\],
+.admin-dark .admin-module-canvas .text-slate-900,
+.admin-dark .admin-module-canvas .text-slate-800 {
+  color: #F1F5F9 !important;
+}
+
+.admin-dark .admin-module-canvas .text-slate-700 {
+  color: #CBD5E1 !important;
+}
+
+.admin-dark .admin-module-canvas .text-slate-600,
+.admin-dark .admin-module-canvas .text-slate-500,
+.admin-dark .admin-module-canvas .text-slate-400 {
+  color: #94A3B8 !important;
+}
+
+.admin-dark .admin-module-canvas .text-\[\#1D4ED8\] {
+  color: #60A5FA !important;
+}
+
+.admin-dark .admin-module-canvas .text-emerald-700,
+.admin-dark .admin-module-canvas .text-emerald-800 {
+  color: #34D399 !important;
+}
+
+.admin-dark .admin-module-canvas .text-amber-700,
+.admin-dark .admin-module-canvas .text-amber-800 {
+  color: #FBBF24 !important;
+}
+
+.admin-dark .admin-module-canvas .text-red-600,
+.admin-dark .admin-module-canvas .text-red-800 {
+  color: #F87171 !important;
+}
+
+.admin-dark .admin-module-canvas .hover\:bg-slate-50:hover {
+  background-color: rgba(30, 41, 59, 0.7) !important;
+}
+
+.admin-dark .admin-module-canvas input:not([type='checkbox']):not([type='radio']):not([type='range']),
+.admin-dark .admin-module-canvas select,
+.admin-dark .admin-module-canvas textarea {
+  background-color: rgba(8, 16, 38, 0.88) !important;
+  color: #F1F5F9 !important;
+  border-color: rgba(148, 163, 184, 0.25) !important;
+  color-scheme: dark;
+}
+
+.admin-dark .admin-module-canvas input::placeholder,
+.admin-dark .admin-module-canvas textarea::placeholder {
+  color: #64748B !important;
+}
+
+@media print {
+  .admin-module-canvas .bg-white,
+  .admin-dark .admin-module-canvas .bg-white {
+    background-color: #FFFFFF !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
+  .admin-dark .admin-module-canvas .text-\[\#0A224E\],
+  .admin-dark .admin-module-canvas .text-slate-900,
+  .admin-dark .admin-module-canvas .text-slate-800 {
+    color: #0F172A !important;
+  }
+}

@@ -1,0 +1,564 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized staff or admin user with role-based access control.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "name": { "type": "string", "maxLength": 120 },
+        "role": {
+          "type": "string",
+          "enum": ["Super Admin", "Administrator", "Admin", "Manager", "Sales Executive", "Consultant", "Finance Manager", "Content Manager"]
+        },
+        "department": { "type": "string", "maxLength": 80 },
+        "active": { "type": "boolean" },
+        "twoFactorEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "name", "role", "active", "createdAt", "updatedAt"]
+    },
+    "CmsConfig": {
+      "title": "CmsConfig",
+      "description": "Published or draft website CMS content for header, hero, manufacturing, and footer.",
+      "type": "object",
+      "properties": {
+        "mode": { "type": "string", "enum": ["live", "draft"] },
+        "published": { "type": "boolean" },
+        "logoText": { "type": "string", "maxLength": 60 },
+        "companyName": { "type": "string", "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "navLinks": { "type": "array" },
+        "headerCtaLabel": { "type": "string", "maxLength": 80 },
+        "heroEyebrow": { "type": "string", "maxLength": 120 },
+        "heroTitleLine1": { "type": "string", "maxLength": 120 },
+        "heroTitleLine2": { "type": "string", "maxLength": 120 },
+        "heroDescription": { "type": "string", "maxLength": 600 },
+        "heroPrimaryCta": { "type": "string", "maxLength": 80 },
+        "heroSecondaryCta": { "type": "string", "maxLength": 80 },
+        "heroTertiaryCta": { "type": "string", "maxLength": 80 },
+        "heroVisualUrl": { "type": "string", "maxLength": 500 },
+        "founderImageUrl": { "type": "string", "maxLength": 500 },
+        "heroBgUrl": { "type": "string", "maxLength": 500 },
+        "heavyMachineryNote": { "type": "string", "maxLength": 300 },
+        "packagesHeading": { "type": "string", "maxLength": 140 },
+        "packagesSubtitle": { "type": "string", "maxLength": 240 },
+        "footerEmail": { "type": "string", "maxLength": 160 },
+        "footerPhone": { "type": "string", "maxLength": 60 },
+        "footerAddress": { "type": "string", "maxLength": 240 },
+        "footerWhatsapp": { "type": "string", "maxLength": 60 },
+        "socialFacebook": { "type": "string", "maxLength": 300 },
+        "socialLinkedin": { "type": "string", "maxLength": 300 },
+        "socialInstagram": { "type": "string", "maxLength": 300 },
+        "socialYoutube": { "type": "string", "maxLength": 300 },
+        "privacyPolicyUrl": { "type": "string", "maxLength": 300 },
+        "termsUrl": { "type": "string", "maxLength": 300 },
+        "calendlyUrl": { "type": "string", "maxLength": 300 },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["mode", "logoText", "companyName", "tagline", "heroTitleLine1", "heroTitleLine2", "heroDescription", "updatedAt"]
+    },
+    "CmsRevision": {
+      "title": "CmsRevision",
+      "description": "Historical snapshot of CMS configuration for revision rollback.",
+      "type": "object",
+      "properties": {
+        "versionLabel": { "type": "string", "maxLength": 80 },
+        "snapshot": { "type": "object" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdByEmail": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["versionLabel", "snapshot", "createdBy", "createdAt"]
+    },
+    "ConsultingPackage": {
+      "title": "ConsultingPackage",
+      "description": "Consulting package tier displayed on public site and purchasable by clients.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "maxLength": 40, "pattern": "^[a-z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 60 },
+        "subtitle": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 500 },
+        "tier": { "type": "string", "enum": ["silver", "gold", "platinum", "custom"] },
+        "price": { "type": "number" },
+        "promoPrice": { "type": "number" },
+        "depositAmount": { "type": "number" },
+        "leadIn": { "type": "string", "maxLength": 120 },
+        "features": { "type": "array" },
+        "ctaLabel": { "type": "string", "maxLength": 80 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "upgradeTo": { "type": "string", "maxLength": 60 },
+        "active": { "type": "boolean" },
+        "displayOrder": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "name", "subtitle", "tier", "price", "features", "ctaLabel", "active", "displayOrder", "updatedAt"]
+    },
+    "ServiceItem": {
+      "title": "ServiceItem",
+      "description": "Service displayed in the horizontal Services Bar and service drawer.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 600 },
+        "iconKey": { "type": "string", "maxLength": 40 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "price": { "type": "number" },
+        "published": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "displayOrder": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "iconKey", "active", "displayOrder", "updatedAt"]
+    },
+    "ManufacturingLine": {
+      "title": "ManufacturingLine",
+      "description": "Manufacturing equipment showcase card.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 100 },
+        "subtitle": { "type": "string", "maxLength": 200 },
+        "description": { "type": "string", "maxLength": 800 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "iconKey": { "type": "string", "maxLength": 40 },
+        "active": { "type": "boolean" },
+        "displayOrder": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subtitle", "imageUrl", "iconKey", "active", "displayOrder", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Registered customer CRM profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "country": { "type": "string", "maxLength": 80 },
+        "companyName": { "type": "string", "maxLength": 120 },
+        "businessInterests": { "type": "string", "maxLength": 400 },
+        "investmentBudget": { "type": "string", "maxLength": 80 },
+        "selectedPackage": { "type": "string", "maxLength": 80 },
+        "assignedConsultantId": { "type": "string", "maxLength": 128 },
+        "assignedConsultantName": { "type": "string", "maxLength": 120 },
+        "internalNotes": { "type": "string", "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["Active", "Inactive", "Pending"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "email", "country", "status", "createdAt", "updatedAt"]
+    },
+    "Lead": {
+      "title": "Lead",
+      "description": "Inbound inquiry or CRM lead from website forms.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "country": { "type": "string", "maxLength": 80 },
+        "source": {
+          "type": "string",
+          "enum": ["Contact Form", "Book Consultation", "Product Sourcing", "Package Inquiry", "WhatsApp", "Business Opportunity", "Manufacturing Line"]
+        },
+        "message": { "type": "string", "maxLength": 2000 },
+        "status": {
+          "type": "string",
+          "enum": ["New", "Contacted", "Qualified", "Proposal Sent", "Negotiation", "Converted", "Lost"]
+        },
+        "priority": { "type": "string", "enum": ["Low", "Medium", "High", "Urgent"] },
+        "assignedToId": { "type": "string", "maxLength": 128 },
+        "assignedToName": { "type": "string", "maxLength": 120 },
+        "followUpDate": { "type": "string", "maxLength": 40 },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "convertedCustomerId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "email", "source", "status", "priority", "createdAt", "updatedAt"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Scheduled consultation appointment linked with Calendly and Zoom.",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerEmail": { "type": "string", "maxLength": 200 },
+        "consultantId": { "type": "string", "maxLength": 128 },
+        "consultantName": { "type": "string", "maxLength": 120 },
+        "scheduledAt": { "type": "string", "maxLength": 60 },
+        "timezone": { "type": "string", "maxLength": 60 },
+        "topic": { "type": "string", "maxLength": 200 },
+        "meetingLink": { "type": "string", "maxLength": 300 },
+        "calendlyEventUrl": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Completed", "Rescheduled", "Cancelled"] },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerName", "customerEmail", "scheduledAt", "timezone", "status", "createdAt", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "Client consulting or procurement project tracked through milestones.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 160 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "packageName": { "type": "string", "maxLength": 80 },
+        "consultantId": { "type": "string", "maxLength": 128 },
+        "consultantName": { "type": "string", "maxLength": 120 },
+        "teamMembers": { "type": "array" },
+        "status": {
+          "type": "string",
+          "enum": ["New", "Under Review", "Planning", "Sourcing", "Supplier Verification", "Negotiation", "Production", "Quality Control", "Shipping", "Completed", "On Hold"]
+        },
+        "progressPercent": { "type": "integer" },
+        "deadline": { "type": "string", "maxLength": 40 },
+        "milestones": { "type": "array" },
+        "documentLinks": { "type": "array" },
+        "internalNotes": { "type": "string", "maxLength": 2000 },
+        "clientUpdate": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "customerName", "status", "progressPercent", "createdAt", "updatedAt"]
+    },
+    "SourcingRequest": {
+      "title": "SourcingRequest",
+      "description": "China product sourcing request with supplier quotes.",
+      "type": "object",
+      "properties": {
+        "requestCode": { "type": "string", "maxLength": 40 },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerEmail": { "type": "string", "maxLength": 200 },
+        "productName": { "type": "string", "maxLength": 160 },
+        "productImageUrl": { "type": "string", "maxLength": 500 },
+        "description": { "type": "string", "maxLength": 1500 },
+        "requiredQuantity": { "type": "string", "maxLength": 80 },
+        "specifications": { "type": "string", "maxLength": 1500 },
+        "targetPrice": { "type": "string", "maxLength": 60 },
+        "destinationCountry": { "type": "string", "maxLength": 80 },
+        "destinationPort": { "type": "string", "maxLength": 120 },
+        "expectedDeliveryDate": { "type": "string", "maxLength": 40 },
+        "customerBudget": { "type": "string", "maxLength": 60 },
+        "sourcingManagerName": { "type": "string", "maxLength": 120 },
+        "assignedSupplierName": { "type": "string", "maxLength": 160 },
+        "supplierQuotes": { "type": "array" },
+        "quotedPrice": { "type": "string", "maxLength": 80 },
+        "quotationDocUrl": { "type": "string", "maxLength": 500 },
+        "negotiationNotes": { "type": "string", "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["New", "Reviewing", "Sourcing", "Quoted", "Approved", "Completed", "Cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["requestCode", "customerName", "customerEmail", "productName", "requiredQuantity", "destinationCountry", "status", "createdAt", "updatedAt"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Verified Chinese or international factory supplier record.",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string", "maxLength": 160 },
+        "contactName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 60 },
+        "country": { "type": "string", "maxLength": 80 },
+        "factoryAddress": { "type": "string", "maxLength": 300 },
+        "categories": { "type": "array" },
+        "rating": { "type": "number" },
+        "verificationDocNote": { "type": "string", "maxLength": 500 },
+        "communicationNotes": { "type": "string", "maxLength": 1500 },
+        "quotationHistory": { "type": "array" },
+        "status": { "type": "string", "enum": ["New", "Under Verification", "Verified", "Rejected", "Inactive"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["companyName", "contactName", "country", "status", "createdAt", "updatedAt"]
+    },
+    "TranslationRate": {
+      "title": "TranslationRate",
+      "description": "Configurable Chinese translation and interpretation service pricing.",
+      "type": "object",
+      "properties": {
+        "serviceType": { "type": "string", "maxLength": 120 },
+        "rateAmount": { "type": "number" },
+        "unit": { "type": "string", "enum": ["hour", "day"] },
+        "description": { "type": "string", "maxLength": 300 },
+        "active": { "type": "boolean" },
+        "displayOrder": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["serviceType", "rateAmount", "unit", "active", "displayOrder", "updatedAt"]
+    },
+    "TranslationRequest": {
+      "title": "TranslationRequest",
+      "description": "Client Chinese translation or interpretation booking.",
+      "type": "object",
+      "properties": {
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerEmail": { "type": "string", "maxLength": 200 },
+        "serviceType": { "type": "string", "maxLength": 120 },
+        "hoursOrDays": { "type": "number" },
+        "unitRate": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "quoteAmount": { "type": "number" },
+        "scheduledDate": { "type": "string", "maxLength": 60 },
+        "translatorName": { "type": "string", "maxLength": 120 },
+        "documentUrl": { "type": "string", "maxLength": 500 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "paymentStatus": { "type": "string", "enum": ["Pending", "Paid", "Partial"] },
+        "status": { "type": "string", "enum": ["New", "Assigned", "In Progress", "Completed", "Cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerName", "customerEmail", "serviceType", "hoursOrDays", "totalAmount", "paymentStatus", "status", "createdAt", "updatedAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Payment transaction record (never stores raw card numbers).",
+      "type": "object",
+      "properties": {
+        "transactionId": { "type": "string", "maxLength": 80 },
+        "idempotencyKey": { "type": "string", "maxLength": 80 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerEmail": { "type": "string", "maxLength": 200 },
+        "packageName": { "type": "string", "maxLength": 80 },
+        "provider": { "type": "string", "enum": ["Stripe", "PayPal", "ACH Bank Transfer"] },
+        "totalAmount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "balanceDue": { "type": "number" },
+        "status": { "type": "string", "enum": ["Pending", "Successful", "Failed", "Partially Paid", "Refunded"] },
+        "invoiceNumber": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["transactionId", "idempotencyKey", "customerName", "customerEmail", "provider", "totalAmount", "paidAmount", "balanceDue", "status", "createdAt", "updatedAt"]
+    },
+    "Invoice": {
+      "title": "Invoice",
+      "description": "Generated customer invoice and receipt record.",
+      "type": "object",
+      "properties": {
+        "invoiceNumber": { "type": "string", "maxLength": 40 },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerEmail": { "type": "string", "maxLength": 200 },
+        "packageName": { "type": "string", "maxLength": 120 },
+        "subtotal": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "feeAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["Unpaid", "Partially Paid", "Paid", "Refunded"] },
+        "dueDate": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["invoiceNumber", "customerName", "customerEmail", "packageName", "totalAmount", "status", "createdAt", "updatedAt"]
+    },
+    "Contract": {
+      "title": "Contract",
+      "description": "Consulting, service, or procurement agreement with signature status.",
+      "type": "object",
+      "properties": {
+        "contractNumber": { "type": "string", "maxLength": 40 },
+        "title": { "type": "string", "maxLength": 160 },
+        "type": { "type": "string", "enum": ["Consulting Agreement", "Service Agreement", "Procurement Agreement"] },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "customerEmail": { "type": "string", "maxLength": 200 },
+        "termsSummary": { "type": "string", "maxLength": 3000 },
+        "signedDocUrl": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["Draft", "Sent", "Signed", "Archived"] },
+        "signedByName": { "type": "string", "maxLength": 120 },
+        "signedAt": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["contractNumber", "title", "type", "customerName", "customerEmail", "status", "createdAt", "updatedAt"]
+    },
+    "BlogPost": {
+      "title": "BlogPost",
+      "description": "Published or scheduled resource article and business opportunity guide.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 180 },
+        "slug": { "type": "string", "maxLength": 180 },
+        "category": { "type": "string", "maxLength": 60 },
+        "excerpt": { "type": "string", "maxLength": 400 },
+        "content": { "type": "string", "maxLength": 8000 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["Draft", "Scheduled", "Published"] },
+        "publishedAt": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "slug", "category", "content", "status", "createdAt", "updatedAt"]
+    },
+    "NotificationLog": {
+      "title": "NotificationLog",
+      "description": "Email or WhatsApp notification log entry.",
+      "type": "object",
+      "properties": {
+        "channel": { "type": "string", "enum": ["Email", "WhatsApp"] },
+        "templateType": { "type": "string", "maxLength": 80 },
+        "recipientName": { "type": "string", "maxLength": 120 },
+        "recipientAddress": { "type": "string", "maxLength": 200 },
+        "subject": { "type": "string", "maxLength": 200 },
+        "message": { "type": "string", "maxLength": 2000 },
+        "deliveryStatus": { "type": "string", "enum": ["Queued", "Sent", "Delivered", "Failed"] },
+        "sentBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["channel", "templateType", "recipientAddress", "subject", "deliveryStatus", "createdAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Immutable admin audit log entry.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorEmail": { "type": "string", "maxLength": 200 },
+        "actorRole": { "type": "string", "maxLength": 60 },
+        "action": { "type": "string", "maxLength": 120 },
+        "targetCollection": { "type": "string", "maxLength": 60 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "actorRole", "action", "targetCollection", "createdAt"]
+    },
+    "SystemSettings": {
+      "title": "SystemSettings",
+      "description": "Platform business settings (tax, integrations, policies).",
+      "type": "object",
+      "properties": {
+        "companyLegalName": { "type": "string", "maxLength": 160 },
+        "companyEmail": { "type": "string", "maxLength": 200 },
+        "companyPhone": { "type": "string", "maxLength": 60 },
+        "companyAddress": { "type": "string", "maxLength": 240 },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "taxRatePercent": { "type": "number" },
+        "processingFeeFlat": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 10 },
+        "language": { "type": "string", "maxLength": 40 },
+        "emailProvider": { "type": "string", "maxLength": 80 },
+        "stripeEnabled": { "type": "boolean" },
+        "paypalEnabled": { "type": "boolean" },
+        "achEnabled": { "type": "boolean" },
+        "calendlyUrl": { "type": "string", "maxLength": 300 },
+        "zoomDefaultLink": { "type": "string", "maxLength": 300 },
+        "whatsappBusinessNumber": { "type": "string", "maxLength": 40 },
+        "requireAdmin2FA": { "type": "boolean" },
+        "notifyNewLead": { "type": "boolean" },
+        "notifyPayment": { "type": "boolean" },
+        "notifyAppointment": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["taxRatePercent", "currency", "requireAdmin2FA", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized admin and staff RBAC accounts keyed by Firebase Auth UID."
+    },
+    "/cms_config/{docId}": {
+      "schema": { "$ref": "#/entities/CmsConfig" },
+      "description": "Published ('live') and draft ('draft') website CMS configuration."
+    },
+    "/cms_revisions/{revisionId}": {
+      "schema": { "$ref": "#/entities/CmsRevision" },
+      "description": "Revision snapshots of website CMS content."
+    },
+    "/packages/{packageId}": {
+      "schema": { "$ref": "#/entities/ConsultingPackage" },
+      "description": "Consulting packages displayed on homepage and checkout."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ServiceItem" },
+      "description": "Horizontal services bar items."
+    },
+    "/manufacturing_lines/{lineId}": {
+      "schema": { "$ref": "#/entities/ManufacturingLine" },
+      "description": "Manufacturing equipment showcase cards."
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Customer profiles for CRM and client portal."
+    },
+    "/leads/{leadId}": {
+      "schema": { "$ref": "#/entities/Lead" },
+      "description": "CRM leads and public inquiries."
+    },
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Scheduled consultations and Calendly bookings."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Client consulting and procurement projects."
+    },
+    "/sourcing_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/SourcingRequest" },
+      "description": "China product sourcing requests and supplier quotes."
+    },
+    "/suppliers/{supplierId}": {
+      "schema": { "$ref": "#/entities/Supplier" },
+      "description": "Supplier verification database."
+    },
+    "/translation_rates/{rateId}": {
+      "schema": { "$ref": "#/entities/TranslationRate" },
+      "description": "Editable Chinese translation and interpretation service rates."
+    },
+    "/translation_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/TranslationRequest" },
+      "description": "Chinese translation and interpretation bookings."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Payment transactions (Stripe, PayPal, ACH)."
+    },
+    "/invoices/{invoiceId}": {
+      "schema": { "$ref": "#/entities/Invoice" },
+      "description": "Customer invoices and payment receipts."
+    },
+    "/contracts/{contractId}": {
+      "schema": { "$ref": "#/entities/Contract" },
+      "description": "Consulting, service, and procurement contracts."
+    },
+    "/blog_posts/{postId}": {
+      "schema": { "$ref": "#/entities/BlogPost" },
+      "description": "Blog articles and business opportunity resources."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationLog" },
+      "description": "Email and WhatsApp notification logs."
+    },
+    "/activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/ActivityLog" },
+      "description": "Immutable admin audit trail."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SystemSettings" },
+      "description": "Global platform configuration."
+    }
+  }
+}

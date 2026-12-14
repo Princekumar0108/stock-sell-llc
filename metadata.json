@@ -1,0 +1,8 @@
+{
+  "name": "Stock'n Sell LLC",
+  "description": "Business Consulting Services, China Product Sourcing, Supplier Verification, Chinese Translation, and Global Trade Execution.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
